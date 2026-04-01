@@ -1,0 +1,1270 @@
+{
+  "model": "mistral",
+  "task": "kvpairs",
+  "positions": [
+    1,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "num_samples": 3300,
+  "num_layers": 32,
+  "runs": 5,
+  "layers": {
+    "1": {
+      "mean_accuracy": 0.11878788471221924,
+      "std_accuracy": 0.009121163748204708,
+      "embedding_mean_std": 0.002806414384394884,
+      "v_probe_norm": 0.015092014335095882,
+      "layer_train_seconds": 3.1327480000036303,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.12424242424242424,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.11212121212121212,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.13333333333333333,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.11666666666666667,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.10757575757575757,
+          "test_size": 660
+        }
+      ]
+    },
+    "2": {
+      "mean_accuracy": 0.12545454502105713,
+      "std_accuracy": 0.012136354111135006,
+      "embedding_mean_std": 0.00532777002081275,
+      "v_probe_norm": 0.03372422605752945,
+      "layer_train_seconds": 0.9352357000025222,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.14393939393939395,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.11969696969696969,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.13484848484848486,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.11060606060606061,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.11818181818181818,
+          "test_size": 660
+        }
+      ]
+    },
+    "3": {
+      "mean_accuracy": 0.12909090518951416,
+      "std_accuracy": 0.012098463252186775,
+      "embedding_mean_std": 0.0072229704819619656,
+      "v_probe_norm": 0.05159883201122284,
+      "layer_train_seconds": 0.845904600006179,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1409090909090909,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.12727272727272726,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.14242424242424243,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.10909090909090909,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.12575757575757576,
+          "test_size": 660
+        }
+      ]
+    },
+    "4": {
+      "mean_accuracy": 0.1409091055393219,
+      "std_accuracy": 0.01462729461491108,
+      "embedding_mean_std": 0.009722171351313591,
+      "v_probe_norm": 0.07169760018587112,
+      "layer_train_seconds": 0.8496392999950331,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.13787878787878788,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.13484848484848486,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.15757575757575756,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.11818181818181818,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.15606060606060607,
+          "test_size": 660
+        }
+      ]
+    },
+    "5": {
+      "mean_accuracy": 0.1409090906381607,
+      "std_accuracy": 0.007784991059452295,
+      "embedding_mean_std": 0.011595984920859337,
+      "v_probe_norm": 0.08024808019399643,
+      "layer_train_seconds": 0.9012561999988975,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.15151515151515152,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.14242424242424243,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.14545454545454545,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.12878787878787878,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.13636363636363635,
+          "test_size": 660
+        }
+      ]
+    },
+    "6": {
+      "mean_accuracy": 0.14363637566566467,
+      "std_accuracy": 0.015522726811468601,
+      "embedding_mean_std": 0.013452723622322083,
+      "v_probe_norm": 0.08720146864652634,
+      "layer_train_seconds": 0.8323372000013478,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.15757575757575756,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.13484848484848486,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.16515151515151516,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.12272727272727273,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.13787878787878788,
+          "test_size": 660
+        }
+      ]
+    },
+    "7": {
+      "mean_accuracy": 0.15030303597450256,
+      "std_accuracy": 0.010900672525167465,
+      "embedding_mean_std": 0.016001254320144653,
+      "v_probe_norm": 0.12545470893383026,
+      "layer_train_seconds": 0.8044470000022557,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.15454545454545454,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.1393939393939394,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.1696969696969697,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.14393939393939395,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.14393939393939395,
+          "test_size": 660
+        }
+      ]
+    },
+    "8": {
+      "mean_accuracy": 0.15242424607276917,
+      "std_accuracy": 0.010909092612564564,
+      "embedding_mean_std": 0.01984352432191372,
+      "v_probe_norm": 0.14896242320537567,
+      "layer_train_seconds": 0.8019446000107564,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1696969696969697,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.1409090909090909,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.1606060606060606,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.14545454545454545,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.14545454545454545,
+          "test_size": 660
+        }
+      ]
+    },
+    "9": {
+      "mean_accuracy": 0.15515151619911194,
+      "std_accuracy": 0.014264969155192375,
+      "embedding_mean_std": 0.02344921976327896,
+      "v_probe_norm": 0.16215184330940247,
+      "layer_train_seconds": 0.8055656000069575,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1621212121212121,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.13636363636363635,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.17727272727272728,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.15606060606060607,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.14393939393939395,
+          "test_size": 660
+        }
+      ]
+    },
+    "10": {
+      "mean_accuracy": 0.15333333611488342,
+      "std_accuracy": 0.011150526814162731,
+      "embedding_mean_std": 0.024681944400072098,
+      "v_probe_norm": 0.17170867323875427,
+      "layer_train_seconds": 0.8246974000066984,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.15757575757575756,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.1590909090909091,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.16818181818181818,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.14545454545454545,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.13636363636363635,
+          "test_size": 660
+        }
+      ]
+    },
+    "11": {
+      "mean_accuracy": 0.15484848618507385,
+      "std_accuracy": 0.009837991558015347,
+      "embedding_mean_std": 0.0271088108420372,
+      "v_probe_norm": 0.22575615346431732,
+      "layer_train_seconds": 0.841652899995097,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.15606060606060607,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.14545454545454545,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.1712121212121212,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.14393939393939395,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.15757575757575756,
+          "test_size": 660
+        }
+      ]
+    },
+    "12": {
+      "mean_accuracy": 0.17878788709640503,
+      "std_accuracy": 0.01100963819772005,
+      "embedding_mean_std": 0.031030351296067238,
+      "v_probe_norm": 0.292994886636734,
+      "layer_train_seconds": 0.8939673999993829,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.18333333333333332,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.16515151515151516,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.18181818181818182,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.19545454545454546,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.16818181818181818,
+          "test_size": 660
+        }
+      ]
+    },
+    "13": {
+      "mean_accuracy": 0.17030303180217743,
+      "std_accuracy": 0.012294217944145203,
+      "embedding_mean_std": 0.03248723968863487,
+      "v_probe_norm": 0.277689665555954,
+      "layer_train_seconds": 0.8507012999907602,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1696969696969697,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.15303030303030302,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.16515151515151516,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.19090909090909092,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.17272727272727273,
+          "test_size": 660
+        }
+      ]
+    },
+    "14": {
+      "mean_accuracy": 0.17848484218120575,
+      "std_accuracy": 0.005106758791953325,
+      "embedding_mean_std": 0.0356537401676178,
+      "v_probe_norm": 0.3060016930103302,
+      "layer_train_seconds": 0.8427099999971688,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1787878787878788,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.17272727272727273,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.18484848484848485,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.18333333333333332,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.17272727272727273,
+          "test_size": 660
+        }
+      ]
+    },
+    "15": {
+      "mean_accuracy": 0.18030303716659546,
+      "std_accuracy": 0.0034550800919532776,
+      "embedding_mean_std": 0.04209432750940323,
+      "v_probe_norm": 0.39415499567985535,
+      "layer_train_seconds": 0.8542153999878792,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.18333333333333332,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.17424242424242425,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.18181818181818182,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.1787878787878788,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.18333333333333332,
+          "test_size": 660
+        }
+      ]
+    },
+    "16": {
+      "mean_accuracy": 0.17757576704025269,
+      "std_accuracy": 0.007867123000323772,
+      "embedding_mean_std": 0.045062221586704254,
+      "v_probe_norm": 0.3552582561969757,
+      "layer_train_seconds": 0.8387056999927154,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.18181818181818182,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.1696969696969697,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.19090909090909092,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.17424242424242425,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.1712121212121212,
+          "test_size": 660
+        }
+      ]
+    },
+    "17": {
+      "mean_accuracy": 0.1818181872367859,
+      "std_accuracy": 0.0063564167357981205,
+      "embedding_mean_std": 0.049871161580085754,
+      "v_probe_norm": 0.3885954022407532,
+      "layer_train_seconds": 0.7984130999975605,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.18484848484848485,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.18787878787878787,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.18181818181818182,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.18484848484848485,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.1696969696969697,
+          "test_size": 660
+        }
+      ]
+    },
+    "18": {
+      "mean_accuracy": 0.17757576704025269,
+      "std_accuracy": 0.005016044247895479,
+      "embedding_mean_std": 0.06035733222961426,
+      "v_probe_norm": 0.4546807110309601,
+      "layer_train_seconds": 0.8192386000009719,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1787878787878788,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.18181818181818182,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.17727272727272728,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.18181818181818182,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.16818181818181818,
+          "test_size": 660
+        }
+      ]
+    },
+    "19": {
+      "mean_accuracy": 0.168787881731987,
+      "std_accuracy": 0.008276669308543205,
+      "embedding_mean_std": 0.07591474056243896,
+      "v_probe_norm": 0.527422308921814,
+      "layer_train_seconds": 0.8283909000019776,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1621212121212121,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.1590909090909091,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.18181818181818182,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.17424242424242425,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.16666666666666666,
+          "test_size": 660
+        }
+      ]
+    },
+    "20": {
+      "mean_accuracy": 0.16757574677467346,
+      "std_accuracy": 0.0035339135210961103,
+      "embedding_mean_std": 0.08860989660024643,
+      "v_probe_norm": 0.6647975444793701,
+      "layer_train_seconds": 0.8323697000014363,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.16818181818181818,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.1696969696969697,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.16363636363636364,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.16363636363636364,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.17272727272727273,
+          "test_size": 660
+        }
+      ]
+    },
+    "21": {
+      "mean_accuracy": 0.1603030264377594,
+      "std_accuracy": 0.008538791909813881,
+      "embedding_mean_std": 0.10100401192903519,
+      "v_probe_norm": 0.7349644303321838,
+      "layer_train_seconds": 0.8319882999930996,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1696969696969697,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.14696969696969697,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.15454545454545454,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.1621212121212121,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.16818181818181818,
+          "test_size": 660
+        }
+      ]
+    },
+    "22": {
+      "mean_accuracy": 0.16121211647987366,
+      "std_accuracy": 0.007397912442684174,
+      "embedding_mean_std": 0.11357216536998749,
+      "v_probe_norm": 0.8320778608322144,
+      "layer_train_seconds": 0.8439104999997653,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1712121212121212,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.1590909090909091,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.15606060606060607,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.15151515151515152,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.16818181818181818,
+          "test_size": 660
+        }
+      ]
+    },
+    "23": {
+      "mean_accuracy": 0.1627272665500641,
+      "std_accuracy": 0.0073355864733457565,
+      "embedding_mean_std": 0.12065532803535461,
+      "v_probe_norm": 0.9752667546272278,
+      "layer_train_seconds": 0.8399815000011586,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1590909090909091,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.15454545454545454,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.15757575757575756,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.16818181818181818,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.17424242424242425,
+          "test_size": 660
+        }
+      ]
+    },
+    "24": {
+      "mean_accuracy": 0.15030303597450256,
+      "std_accuracy": 0.009111086837947369,
+      "embedding_mean_std": 0.12892091274261475,
+      "v_probe_norm": 0.7529830932617188,
+      "layer_train_seconds": 0.8216687999956775,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.15454545454545454,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.1409090909090909,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.1590909090909091,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.13787878787878788,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.1590909090909091,
+          "test_size": 660
+        }
+      ]
+    },
+    "25": {
+      "mean_accuracy": 0.1539393961429596,
+      "std_accuracy": 0.00770197669044137,
+      "embedding_mean_std": 0.1351117044687271,
+      "v_probe_norm": 0.7769675850868225,
+      "layer_train_seconds": 0.8078894000063883,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1590909090909091,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.15151515151515152,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.16363636363636364,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.1409090909090909,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.15454545454545454,
+          "test_size": 660
+        }
+      ]
+    },
+    "26": {
+      "mean_accuracy": 0.15242424607276917,
+      "std_accuracy": 0.01538009662181139,
+      "embedding_mean_std": 0.1458836793899536,
+      "v_probe_norm": 0.8038254976272583,
+      "layer_train_seconds": 0.8093879999942146,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1590909090909091,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.14242424242424243,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.16666666666666666,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.12727272727272726,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.16666666666666666,
+          "test_size": 660
+        }
+      ]
+    },
+    "27": {
+      "mean_accuracy": 0.14787879586219788,
+      "std_accuracy": 0.006680427119135857,
+      "embedding_mean_std": 0.1563088446855545,
+      "v_probe_norm": 0.8125573992729187,
+      "layer_train_seconds": 0.8599931999924593,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.14545454545454545,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.14242424242424243,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.1590909090909091,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.1409090909090909,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.15151515151515152,
+          "test_size": 660
+        }
+      ]
+    },
+    "28": {
+      "mean_accuracy": 0.14666667580604553,
+      "std_accuracy": 0.0030903168953955173,
+      "embedding_mean_std": 0.17498047649860382,
+      "v_probe_norm": 0.9072650074958801,
+      "layer_train_seconds": 0.8295172000071034,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.15,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.1409090909090909,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.14696969696969697,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.1484848484848485,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.14696969696969697,
+          "test_size": 660
+        }
+      ]
+    },
+    "29": {
+      "mean_accuracy": 0.13545455038547516,
+      "std_accuracy": 0.01136262807995081,
+      "embedding_mean_std": 0.20025280117988586,
+      "v_probe_norm": 1.3376802206039429,
+      "layer_train_seconds": 0.8517265999980737,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.1484848484848485,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.12878787878787878,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.14242424242424243,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.11666666666666667,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.1409090909090909,
+          "test_size": 660
+        }
+      ]
+    },
+    "30": {
+      "mean_accuracy": 0.14181818068027496,
+      "std_accuracy": 0.006399608217179775,
+      "embedding_mean_std": 0.23082628846168518,
+      "v_probe_norm": 1.8312411308288574,
+      "layer_train_seconds": 0.8495434000069508,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.15151515151515152,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.13484848484848486,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.14696969696969697,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.13636363636363635,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.1393939393939394,
+          "test_size": 660
+        }
+      ]
+    },
+    "31": {
+      "mean_accuracy": 0.14484848082065582,
+      "std_accuracy": 0.007272725459188223,
+      "embedding_mean_std": 0.29581767320632935,
+      "v_probe_norm": 2.285459518432617,
+      "layer_train_seconds": 0.8433557000098517,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.14393939393939395,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.14393939393939395,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.15757575757575756,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.13484848484848486,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.14393939393939395,
+          "test_size": 660
+        }
+      ]
+    },
+    "32": {
+      "mean_accuracy": 0.1218181848526001,
+      "std_accuracy": 0.020942000672221184,
+      "embedding_mean_std": 2.5149450302124023,
+      "v_probe_norm": 30.865549087524414,
+      "layer_train_seconds": 0.8305407000007108,
+      "runs": [
+        {
+          "run": 0,
+          "seed": 42,
+          "accuracy": 0.11515151515151516,
+          "test_size": 660
+        },
+        {
+          "run": 1,
+          "seed": 43,
+          "accuracy": 0.1590909090909091,
+          "test_size": 660
+        },
+        {
+          "run": 2,
+          "seed": 44,
+          "accuracy": 0.12878787878787878,
+          "test_size": 660
+        },
+        {
+          "run": 3,
+          "seed": 45,
+          "accuracy": 0.10151515151515152,
+          "test_size": 660
+        },
+        {
+          "run": 4,
+          "seed": 46,
+          "accuracy": 0.10454545454545454,
+          "test_size": 660
+        }
+      ]
+    }
+  }
+}
