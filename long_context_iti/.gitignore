@@ -69,7 +69,7 @@ extraction/embeddings/
 *.mmap
 
 # Generated results and plots
-results/figures/
+
 results/ablation/
 results/*_summary.json
 results/accuracy_*.json
