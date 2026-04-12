@@ -308,3 +308,25 @@ python extraction/extract_embeddings.py --task kvpairs --model mistral --input-j
 python probing/train_probes.py --task kvpairs --model mistral --max-prompts-per-position 100
 python probing/evaluate_probes.py --task kvpairs --model mistral --max-prompts-per-position 100
 ```
+
+## 15) One-Command Full Results Run
+
+To generate the full project result artifacts (generation outputs, probe evals,
+accuracy JSONs, ablation files, and required figures) from one script:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File run_all_results.ps1
+```
+
+Useful options:
+
+```powershell
+# Print all steps without running model jobs
+powershell -ExecutionPolicy Bypass -File run_all_results.ps1 -DryRun
+
+# Resume mode: skip steps whose main output files already exist
+powershell -ExecutionPolicy Bypass -File run_all_results.ps1 -SkipExisting
+
+# Regenerate MDQA dataset (default uses the existing data/datasets/mdqa_verify.jsonl)
+powershell -ExecutionPolicy Bypass -File run_all_results.ps1 -RegenerateMdqaDataset
+```

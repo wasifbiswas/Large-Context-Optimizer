@@ -199,7 +199,7 @@ def build_dataset(by_pos: Dict[int, Dict[str, object]], layer_idx: int) -> Tuple
             x_pos = read_layer_memmap(Path(layer_paths[layer_idx]), n_use, hidden_size, storage_format)
         else:
             legacy_path = Path(str(info["legacy_mmap_path"]))
-            num_layers = int(info["num_layers"])
+            num_layers = int(info["num_layers"]) # pyright: ignore[reportArgumentType]
             full = read_memmap(legacy_path, n_use, num_layers, hidden_size, storage_format)
             x_pos = full[:, layer_idx, :]
 

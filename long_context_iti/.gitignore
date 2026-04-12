@@ -80,3 +80,9 @@ results/rerank_*.jsonl
 
 # Large source datasets
 data/datasets/*_full_110k.jsonl
+
+# Generated probes
+probing/probes/
+
+# Local manual runner config
+Mannual Result/
