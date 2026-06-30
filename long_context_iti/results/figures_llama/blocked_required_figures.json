@@ -1,0 +1,16 @@
+{
+  "not_generated": {
+    "f1_score_vs_position.png": {
+      "missing_input": "Llama3 MDQA accuracy JSON with F1 scores",
+      "required_stage": "Run Llama3 MDQA baseline/ITI/rerank generation and compute_accuracy.py"
+    },
+    "alpha_delta_heatmap.png": {
+      "missing_input": "Llama3 ablation accuracy JSON files under results/ablation",
+      "required_stage": "Run Llama3 alpha/delta ablation jobs and compute_accuracy.py"
+    },
+    "causal_effect_per_layer.png": {
+      "missing_input": "Llama3 causal JSON with layer_flip_rate",
+      "required_stage": "Run causal/causal_mediation.py on a Llama3 generation file with correct and wrong rows"
+    }
+  }
+}

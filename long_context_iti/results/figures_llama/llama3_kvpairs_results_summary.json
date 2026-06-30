@@ -1,0 +1,18 @@
+{
+  "model": "llama3",
+  "task": "kvpairs",
+  "accuracy_json": "results\\accuracy_kvpairs_llama3_smoke.json",
+  "probe_eval_json": "probing\\probes\\llama3_kvpairs_probe_eval.json",
+  "baseline_overall_em": 0.0,
+  "iti_overall_em": 0.0,
+  "l_star": 32,
+  "l_star_overall_accuracy": 0.34265734265734266,
+  "delta": 0.2279760092496872,
+  "generated_figures": [
+    "accuracy_vs_position.png",
+    "probing_accuracy_per_layer.png",
+    "u_curve_comparison.png",
+    "probing_accuracy_heatmap.png",
+    "probe_vs_generation_layers.png"
+  ]
+}

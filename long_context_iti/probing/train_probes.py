@@ -67,7 +67,7 @@ def as_int(value: object, field_name: str) -> int:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Train per-layer probing classifiers.")
     parser.add_argument("--task", choices=["kvpairs", "mdqa"], required=True)
-    parser.add_argument("--model", choices=["mistral", "llama"], required=True)
+    parser.add_argument("--model", choices=sorted(NUM_LAYERS.keys()), required=True)
     parser.add_argument("--embeddings-dir", type=Path, default=EMBEDDINGS_DIR)
     parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent / "probes")
     parser.add_argument("--positions", type=int, nargs="+", default=None)
@@ -215,6 +215,23 @@ def read_layer_memmap(path: Path, num_rows: int, hidden_size: int, storage_forma
     raise ValueError(f"Unsupported storage_format: {storage_format}")
 
 
+def storage_itemsize(storage_format: str) -> int:
+    if storage_format == "bfloat16":
+        return np.dtype("bfloat16").itemsize
+    if storage_format == "bfloat16_uint16":
+        return np.dtype(np.uint16).itemsize
+    raise ValueError(f"Unsupported storage_format: {storage_format}")
+
+
+def validate_memmap_size(path: Path, expected_bytes: int) -> None:
+    actual_bytes = path.stat().st_size
+    if actual_bytes != expected_bytes:
+        raise ValueError(
+            f"Memmap size mismatch for {path}: expected {expected_bytes} bytes "
+            f"from metadata, got {actual_bytes} bytes. Verify or regenerate the embedding metadata/files."
+        )
+
+
 def get_positions(task: str, positions: List[int] | None) -> List[int]:
     if positions is not None:
         return positions
@@ -262,6 +279,7 @@ def collect_dataset_index(
         n_use = min(n, max_prompts_per_position) if max_prompts_per_position is not None else n
 
         layer_files = meta.get("layer_files", [])
+        itemsize = storage_itemsize(storage_format)
         if storage_layout == "per_layer_mmap":
             if not isinstance(layer_files, list) or len(layer_files) != num_layers:
                 raise ValueError(f"Invalid per-layer metadata for {stem}")
@@ -269,8 +287,10 @@ def collect_dataset_index(
             for lp in layer_paths:
                 if not lp.exists():
                     raise FileNotFoundError(f"Missing layer memmap: {lp}")
+                validate_memmap_size(lp, n * hidden_size * itemsize)
         else:
             layer_paths = []
+            validate_memmap_size(mmap_path, n * num_layers * hidden_size * itemsize)
 
         present_positions.append(pos)
         entries.append(

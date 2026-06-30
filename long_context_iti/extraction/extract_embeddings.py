@@ -134,12 +134,15 @@ def last_token_layers_to_numpy(last_token_layers: torch.Tensor, storage_format: 
 def load_model_and_tokenizer(model_alias: str):
     model_name = MODELS[model_alias]
 
-    quant_config = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=DTYPE,
-        bnb_4bit_use_double_quant=True,
-    )
+    if torch.cuda.is_available():
+        quant_config = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=DTYPE,
+            bnb_4bit_use_double_quant=True,
+        )
+    else:
+        quant_config = None
 
     tokenizer = AutoTokenizer.from_pretrained(model_name, use_fast=True)
     if tokenizer.pad_token is None:
@@ -147,17 +150,21 @@ def load_model_and_tokenizer(model_alias: str):
     tokenizer.padding_side = "left"
 
     force_gpu = os.environ.get("FORCE_GPU", "0") == "1"
-    device_map = "auto"
+    device_map = "auto" if torch.cuda.is_available() else {"": "cpu"}
     if force_gpu:
         if not torch.cuda.is_available():
             raise RuntimeError("FORCE_GPU=1 but CUDA is not available")
         device_map = {"": 0}
         print("FORCE_GPU=1 -> using cuda:0 for extraction")
+    elif not torch.cuda.is_available():
+        print("CUDA not available -> using CPU for extraction")
 
+    # Choose dtype based on device capability.
+    dtype_for_load = DTYPE if torch.cuda.is_available() else torch.float32
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
         quantization_config=quant_config,
-        torch_dtype=DTYPE,
+        dtype=dtype_for_load,
         device_map=device_map,
     )
     model.eval()

@@ -52,7 +52,7 @@ def as_float(value: object, field_name: str) -> float:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate per-layer probes.")
     parser.add_argument("--task", choices=["kvpairs", "mdqa"], required=True)
-    parser.add_argument("--model", choices=["mistral", "llama"], required=True)
+    parser.add_argument("--model", choices=sorted(NUM_LAYERS.keys()), required=True)
     parser.add_argument("--embeddings-dir", type=Path, default=EMBEDDINGS_DIR)
     parser.add_argument("--probes-dir", type=Path, default=Path(__file__).resolve().parent / "probes")
     parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent / "probes")

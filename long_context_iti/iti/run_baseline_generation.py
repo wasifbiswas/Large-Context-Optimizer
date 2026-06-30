@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import time
 import json
 import math
 import os
@@ -35,11 +36,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--input-jsonl", type=Path, required=True)
     parser.add_argument("--output-jsonl", type=Path, required=True)
     parser.add_argument("--batch-size", type=int, default=1)
-    parser.add_argument("--max-input-tokens", type=int, default=512)
+    parser.add_argument("--max-input-tokens", type=int, default=4096)
     parser.add_argument("--max-new-tokens", type=int, default=64)
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument(
         "--cpu-ram-utilization",
+        
         type=float,
         default=None,
         help="Optional fraction of system RAM to expose for CPU offload via max_memory (e.g., 0.9).",
@@ -81,8 +83,8 @@ def total_system_ram_gib() -> float:
             return float(mem.ullTotalPhys) / (1024.0 ** 3)
         raise RuntimeError("Unable to query system RAM on Windows")
 
-    pages = os.sysconf("SC_PHYS_PAGES")
-    page_size = os.sysconf("SC_PAGE_SIZE")
+    pages = os.sysconf("SC_PHYS_PAGES") # pyright: ignore[reportAttributeAccessIssue]
+    page_size = os.sysconf("SC_PAGE_SIZE") # pyright: ignore[reportAttributeAccessIssue]
     return float(pages * page_size) / (1024.0 ** 3)
 
 
@@ -116,6 +118,7 @@ def load_model_and_tokenizer(model_alias: str, args: argparse.Namespace):
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"
+    tokenizer.truncation_side = "left"
 
     force_gpu = os.environ.get("FORCE_GPU", "0") == "1"
     device_map = "auto"
@@ -285,10 +288,25 @@ def main() -> None:
     if not records:
         raise RuntimeError(f"No input records found: {args.input_jsonl}")
 
+    resume_count = 0
+    
+    if args.output_jsonl.exists():
+        with args.output_jsonl.open("r", encoding="utf-8") as f:
+            resume_count = sum(1 for _ in f)
+
+    print(f"Resuming from record {resume_count}")
+
+    records = records[resume_count:]
+    print(f"Remaining records: {len(records)}")
+    
     model, tokenizer = load_model_and_tokenizer(args.model, args)
     args.output_jsonl.parent.mkdir(parents=True, exist_ok=True)
 
-    with args.output_jsonl.open("w", encoding="utf-8") as out:
+    start_time = time.time()
+    processed_count = resume_count
+    total_records = resume_count + len(records)
+    
+    with args.output_jsonl.open("a", encoding="utf-8") as out:
         with torch.inference_mode():
             for batch in batched(records, max(1, args.batch_size)):
                 prompts = [str(r["prompt"]) for r in batch]
@@ -315,8 +333,12 @@ def main() -> None:
                 )
 
                 prompt_len = enc["input_ids"].shape[1]
-                decoded = tokenizer.batch_decode(gen[:, prompt_len:], skip_special_tokens=True)
 
+                decoded = tokenizer.batch_decode(
+                    gen[:, prompt_len:],
+                    skip_special_tokens=True
+)
+ 
                 for rec, continuation in zip(batch, decoded):
                     answer_only = simple_extract_prediction(args.task, continuation)
                     source_index, middle_scan_best_doc_id, middle_scan_performed = infer_source_index(
@@ -341,6 +363,28 @@ def main() -> None:
                         "model": args.model,
                     }
                     out.write(json.dumps(row) + "\n")
+                    out.flush()
+                    
+                    processed_count += 1
+
+                    elapsed = time.time() - start_time
+
+                    avg_sec_per_record = elapsed / max(processed_count - resume_count, 1)
+
+                    remaining = total_records - processed_count
+
+                    eta_hours = (remaining * avg_sec_per_record) / 3600
+
+                    pct = 100.0 * processed_count / total_records
+
+                    print(
+                        f"\rProgress: {processed_count}/{total_records} "
+                        f"({pct:.1f}%) | "
+                        f"Remaining: {remaining} | "
+                        f"ETA: {eta_hours:.1f}h",
+                        end="",
+                        flush=True,
+                    )
 
     print(f"Saved baseline generations to: {args.output_jsonl}")
 

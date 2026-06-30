@@ -43,7 +43,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--alpha", type=float, default=1.0)
     parser.add_argument("--delta", type=float, default=None)
     parser.add_argument("--max-new-tokens", type=int, default=64)
-    parser.add_argument("--max-input-tokens", type=int, default=512)
+    parser.add_argument("--max-input-tokens", type=int, default=2048)
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--seed", type=int, default=42)
